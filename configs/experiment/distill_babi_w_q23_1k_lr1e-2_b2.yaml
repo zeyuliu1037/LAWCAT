@@ -1,0 +1,54 @@
+dataset:
+  name: babilong_whole
+  dataset_config:
+    name: qa23
+    path: ''
+    chunk_size: 1300  # sequence length for distilling
+    concat_data: true
+    cache_dir: '/data3/zeyu/LAWCAT/datasets'  # Change this to where you want to save
+  pretrained_model_config:  # will be updated based on model_config
+    pretrained_model_name_or_path: ''  
+    cache_dir: ''
+  preprocess_config: null
+
+dataloader:
+  batch_size: 4
+  num_workers: 8
+  drop_last: false
+  pin_memory: true
+
+optimizer:
+  optim: adamw_torch_fused
+  lr: 0.01
+  weight_decay: 0.0
+
+lr_scheduler:
+  lr_scheduler_type: reduce_lr_on_plateau
+  mode: min
+  factor: 0.1
+  patience: 10
+  min_lr: 0.00001
+
+trainer:  # HuggingFace Trainer-like arguments  
+  name: distill_attention_xent_mse
+  reverse_kl: false
+  mse_factor: 1000
+  xent_factor: 0
+  reg_factor: 0.0
+  train_gumbel_gate: false
+  
+  bf16: true
+  train_split: train
+  val_split: validation
+  num_train_epochs: 4
+  gradient_accumulation_steps: 2
+  seed: 42
+  batch_size: 4
+  load_best_model_at_end: true
+  greater_is_better: false
+  metric_for_best_model: distill/eval/loss
+  logging_steps: 100
+  evaluation_strategy: steps
+  max_steps: -1
+  eval_steps: 100
+  max_eval_batches: null

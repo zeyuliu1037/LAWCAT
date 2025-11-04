@@ -1,0 +1,43 @@
+name: llama
+model:
+  pretrained_model_name_or_path: "mistralai/Mistral-7B-v0.1"
+  cache_dir: "/data1/huggingface/transformers" # Set this to where you want to save checkpoint weights
+  return_dict: true
+  load_in_8bit: false
+  load_in_4bit: false
+  device_map: auto
+  low_cpu_mem_usage: true
+  torch_dtype: bfloat16
+  attn_implementation: flash_attention_2
+  rope_theta: 10000.0
+
+attention:
+  attention_type: lawcat_llama_window_sw_gla
+  state_chunk_len: 12000
+  window_size: 0
+  sink_size: 0
+  use_short_conv: true
+  wo_conv_v: true
+  la_init: idt
+  conv_init_coeff: 0.06
+  norm_la_kv: true
+  qk_activation: identity 
+  repeat_bf_conv: true
+  map_la_kv: 2
+  use_output_gate: false
+  affine_attention_factors: false
+  init_window_factor: -2.1972245773362196
+  feature_map: softmax_dim
+  feature_map_kwargs:
+    eps: 1e-12
+    # mlp: null  # to set
+    fullspace: true
+  layer_idx: null # to set
+  learned_kernel: untied_head_einsum
+  learned_kernel_kwargs:
+    feature_dim: 64
+    skip_connection: false
+    bias: false
+    zero_init: false
+  tie_qk_kernels: true
+  train_qk: false
